@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clauselens-audit"
+version = "0.1.0"
+description = "Automated accessibility and AI-disclosure indicators for web pages"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "ClauseLens" }]
+dependencies = ["playwright>=1.40"]
+
+[project.scripts]
+clauselens-audit = "clauselens_audit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["clauselens_audit*"]
+
+[tool.setuptools.package-data]
+clauselens_audit = ["vendor/*"]
